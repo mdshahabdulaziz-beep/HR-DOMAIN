@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hr-domain-mcp
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: GOOGLE_DRIVE_FOLDER_ID
+        value: 1UfeU0cvsyBnUgxWfRLwGaqIDTzAYmr5J
+      - key: GCP_KEY_BASE64
+        sync: false
+      - key: API_KEYS
+        sync: false
